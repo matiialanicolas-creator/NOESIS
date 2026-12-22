@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NOESIS — Apprendre autrement</title>
+    <title>NOESIS</title>
 
     <style>
         * {
@@ -15,17 +15,17 @@
 
         body {
             background: #101014;
-            color: #ffffff;
+            color: white;
             font-family: Arial, sans-serif;
             min-height: 100vh;
+            padding: 30px 20px;
         }
 
         header {
-            padding: 28px 8%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 1px solid #25252c;
+            max-width: 900px;
+            margin: auto;
+            padding: 15px 0 30px;
+            border-bottom: 1px solid #292932;
         }
 
         .logo {
@@ -34,95 +34,213 @@
             letter-spacing: 4px;
         }
 
-        .tag {
-            color: #9999a8;
-            font-size: 13px;
-        }
-
         main {
-            max-width: 900px;
-            margin: 100px auto;
-            padding: 30px;
-            text-align: center;
+            max-width: 750px;
+            margin: 75px auto;
         }
 
-        .welcome {
+        .tag {
             color: #a78bfa;
-            letter-spacing: 3px;
             font-size: 12px;
-            margin-bottom: 25px;
+            letter-spacing: 3px;
+            margin-bottom: 20px;
         }
 
         h1 {
-            font-size: clamp(38px, 7vw, 65px);
-            line-height: 1.15;
-            margin-bottom: 25px;
-        }
-
-        h1 span {
-            color: #a78bfa;
+            font-size: 38px;
+            margin-bottom: 15px;
         }
 
         .description {
             color: #a1a1aa;
-            font-size: 17px;
             line-height: 1.7;
-            max-width: 550px;
-            margin: 0 auto 35px;
+            margin-bottom: 35px;
         }
 
-        button {
+        .categories {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+        }
+
+        .category {
+            background: #1b1b23;
+            border: 1px solid #30303b;
+            border-radius: 12px;
+            padding: 20px;
+            color: white;
+            text-align: left;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .category.selected {
+            border-color: #a78bfa;
+            background: #29233b;
+        }
+
+        .category span {
+            display: block;
+            color: #a1a1aa;
+            font-size: 12px;
+            margin-top: 8px;
+        }
+
+        .category:focus-visible,
+        button:focus-visible {
+            outline: 2px solid #c4b5fd;
+            outline-offset: 3px;
+        }
+
+        .bottom {
+            margin-top: 35px;
+        }
+
+        #count {
+            color: #a1a1aa;
+            margin-bottom: 18px;
+            font-size: 14px;
+        }
+
+        #save {
             background: #a78bfa;
             color: #101014;
             border: none;
-            padding: 16px 30px;
+            padding: 16px 25px;
             border-radius: 10px;
-            font-size: 15px;
             font-weight: bold;
             cursor: pointer;
+            width: 100%;
         }
 
-        button:hover {
-            background: #c4b5fd;
+        #save:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
         }
 
-        footer {
+        #message {
+            color: #c4b5fd;
+            margin-top: 18px;
             text-align: center;
-            color: #666675;
-            padding: 30px;
-            font-size: 12px;
+        }
+
+        @media (max-width: 480px) {
+            .categories {
+                grid-template-columns: 1fr;
+            }
+
+            h1 {
+                font-size: 30px;
+            }
         }
     </style>
 </head>
 
 <body>
 
-    <header>
-        <div class="logo">NOESIS.</div>
-        <div class="tag">APPRENDRE · COMPRENDRE · PROGRESSER</div>
-    </header>
+<header>
+    <div class="logo">NOESIS.</div>
+</header>
 
-    <main>
-        <div class="welcome">BIENVENUE SUR NOESIS</div>
+<main>
+    <div class="tag">PERSONNALISATION</div>
 
-        <h1>
-            Apprends mieux.<br>
-            <span>Va plus loin.</span>
-        </h1>
+    <h1>Qu'est-ce qui t'intéresse ?</h1>
 
-        <p class="description">
-            Développe tes connaissances, améliore tes compétences
-            et progresse chaque jour à ton rythme.
-        </p>
+    <p class="description">
+        Choisis tes domaines préférés.
+        NOESIS les utilisera pour personnaliser
+        tes découvertes quotidiennes.
+    </p>
 
-        <button onclick="alert('Bienvenue dans NOESIS !')">
-            Commencer
+    <div class="categories">
+        <button class="category" aria-pressed="false">
+            🔬 Sciences
+            <span>Comprendre le monde</span>
         </button>
-    </main>
 
-    <footer>
-        © 2026 NOESIS — Tous droits réservés.
-    </footer>
+        <button class="category" aria-pressed="false">
+            🏛️ Histoire
+            <span>Découvrir le passé</span>
+        </button>
+
+        <button class="category" aria-pressed="false">
+            🌍 Géographie
+            <span>Explorer la planète</span>
+        </button>
+
+        <button class="category" aria-pressed="false">
+            💭 Philosophie
+            <span>Développer sa réflexion</span>
+        </button>
+
+        <button class="category" aria-pressed="false">
+            🧠 Culture générale
+            <span>Apprendre de tout</span>
+        </button>
+
+        <button class="category" aria-pressed="false">
+            ➗ Mathématiques
+            <span>Raisonner et résoudre</span>
+        </button>
+
+        <button class="category" aria-pressed="false">
+            🗣️ Langues
+            <span>Découvrir de nouvelles langues</span>
+        </button>
+    </div>
+
+    <div class="bottom">
+        <p id="count">0 catégorie sélectionnée</p>
+
+        <button id="save" disabled>
+            Enregistrer mes préférences
+        </button>
+
+        <p id="message" aria-live="polite"></p>
+    </div>
+</main>
+
+<script>
+    const categories = document.querySelectorAll(".category");
+    const count = document.querySelector("#count");
+    const save = document.querySelector("#save");
+    const message = document.querySelector("#message");
+
+    let selected = [];
+
+    categories.forEach(category => {
+        category.addEventListener("click", () => {
+            const name = category.firstChild.textContent.trim();
+
+            if (selected.includes(name)) {
+                selected = selected.filter(item => item !== name);
+                category.classList.remove("selected");
+                category.setAttribute("aria-pressed", "false");
+            } else {
+                selected.push(name);
+                category.classList.add("selected");
+                category.setAttribute("aria-pressed", "true");
+            }
+
+            count.textContent =
+                selected.length + " catégorie(s) sélectionnée(s)";
+
+            save.disabled = selected.length === 0;
+            message.textContent = "";
+        });
+    });
+
+    save.addEventListener("click", () => {
+        localStorage.setItem(
+            "noesis_categories",
+            JSON.stringify(selected)
+        );
+
+        message.textContent =
+            "Tes préférences ont été enregistrées !";
+    });
+</script>
 
 </body>
 </html>
