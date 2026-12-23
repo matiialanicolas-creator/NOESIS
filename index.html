@@ -127,7 +127,14 @@
 </body>
 <script>
 function commencer() {
-    alert("Bienvenue dans NOESIS !");
+    document.body.innerHTML = `
+        <main style="text-align:center; padding:80px 20px; color:white;">
+            <h1>Bienvenue sur NOESIS</h1>
+            <p>Ton parcours vers une meilleure connaissance commence ici.</p>
+            <button>Découvrir mon parcours</button>
+        </main>
+    `;
+    document.body.style.background = "#0b0b12";
 }
 </script>
 </html>
