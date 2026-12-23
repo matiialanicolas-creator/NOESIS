@@ -92,9 +92,39 @@
             padding: 30px;
             font-size: 12px;
         }
-    </style>
-</head>
+    
+    /* Identité visuelle NOESIS */
+.noesis-title {
+    font-size: 42px;
+    font-weight: 400;
+    letter-spacing: 12px;
+    text-transform: uppercase;
+    opacity: 0;
+    animation: apparition 1.8s ease forwards;
+}
+.noesis-title span {
+    display: inline-block;
+    opacity: 0;
+    animation: apparition 0.8s ease forwards;
+}
 
+.noesis-title span:nth-child(1) { animation-delay: 0.1s; }
+.noesis-title span:nth-child(2) { animation-delay: 0.3s; }
+.noesis-title span:nth-child(3) { animation-delay: 0.5s; }
+.noesis-title span:nth-child(4) { animation-delay: 0.7s; }
+.noesis-title span:nth-child(5) { animation-delay: 0.9s; }
+.noesis-title span:nth-child(6) { animation-delay: 1.1s; }
+@keyframes apparition {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+</style>
 <body>
 
     <header>
@@ -129,7 +159,17 @@
 function commencer() {
     document.body.innerHTML = `
         <main style="text-align:center; padding:80px 20px; color:white;">
-            <h1>Bienvenue sur NOESIS</h1>
+            
+         <h1 class="noesis-title">
+    <span>N</span>
+    <span>O</span>
+    <span>E</span>
+    <span>S</span>
+    <span>I</span>
+    <span>S</span>
+</h1>
+<h2>Bienvenue.</h2>
+    
             <p>Ton parcours vers une meilleure connaissance commence ici.</p>
             <button>Découvrir mon parcours</button>
         </main>
