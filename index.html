@@ -332,8 +332,11 @@ h2 {
 .noesis-brand span:nth-child(5) { animation-delay: 0.9s; }
 .noesis-brand span:nth-child(6) { animation-delay: 1.1s; }
 .noesis-brand span:nth-child(7) { animation-delay: 1.3s; }
-}</style>
-    <header>
+}
+</style>
+<body>
+
+<header>
         <div class="logo">NOESIS.</div>
         <div class="tag">APPRENDRE · COMPRENDRE · PROGRESSER</div>
     </header>
@@ -358,46 +361,80 @@ h2 {
 
     <footer>
         © 2026 NOESIS — Tous droits réservés.
-    </footer>
+   </footer>
 
-</body>
 <script>
 function commencer() {
+
     document.body.innerHTML = `
+
         <div class="noesis-screen">
 
+            <!-- BARRE DE NAVIGATION -->
             <header class="noesis-topbar">
-               <div class="noesis-brand">
-                <span>N</span><span>O</span><span>E</span><span>S</span><span>I</span><span>S</span><span>.</span>
-                  </div>
+
+                <div class="noesis-brand">
+                    <span>N</span>
+                    <span>O</span>
+                    <span>E</span>
+                    <span>S</span>
+                    <span>I</span>
+                    <span>S</span>
+                    <span>.</span>
+                </div>
+
                 <div class="noesis-kicker">
                     APPRENDRE · COMPRENDRE · PROGRESSER
                 </div>
+
             </header>
 
+
+            <!-- SECTION DE BIENVENUE -->
             <section class="noesis-hero">
 
                 <div class="noesis-emblem">
-                    <svg viewBox="0 0 64 64" fill="none"
-                         xmlns="http://www.w3.org/2000/svg">
-                        <circle cx="32" cy="32" r="24"
-                                stroke="#c4b5fd"
-                                stroke-width="1"/>
-                        <path d="M23 44V20L41 44V20"
-                              stroke="#c4b5fd"
-                              stroke-width="2"
-                              stroke-linecap="round"
-                              stroke-linejoin="round"/>
-                        <circle cx="49" cy="15" r="3"
-                                fill="#a78bfa"/>
+
+                    <svg viewBox="0 0 64 64"
+                         fill="none"
+                         xmlns="http://www.w3.org/2000/svg"
+                         role="img"
+                         aria-label="Symbole NOESIS">
+
+                        <circle
+                            cx="32"
+                            cy="32"
+                            r="24"
+                            stroke="#c4b5fd"
+                            stroke-width="1"
+                        />
+
+                        <path
+                            d="M23 44V20L41 44V20"
+                            stroke="#c4b5fd"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                        />
+
+                        <circle
+                            cx="49"
+                            cy="15"
+                            r="3"
+                            fill="#a78bfa"
+                        />
+
                     </svg>
+
                 </div>
 
                 <p class="noesis-overline">
                     UN ESPACE POUR APPRENDRE
                 </p>
 
-                <h1 class="screen-heading">Bienvenue.</h1>
+                <h1 class="screen-heading">
+                    Bienvenue.
+                </h1>
 
                 <p class="noesis-intro">
                     Ton parcours vers une meilleure connaissance
@@ -407,48 +444,94 @@ function commencer() {
 
             </section>
 
+
+            <!-- LES TROIS PILIERS DE NOESIS -->
             <section class="noesis-feature-grid" id="parcours">
 
                 <article class="noesis-feature-card">
-                    <p class="noesis-card-number">01 / DÉCOUVRIR</p>
-                    <h2 class="noesis-card-title">Apprendre</h2>
+
+                    <p class="noesis-card-number">
+                        01 / DÉCOUVRIR
+                    </p>
+
+                    <h2 class="noesis-card-title">
+                        Apprendre
+                    </h2>
+
                     <p class="noesis-card-text">
                         Explore de nouvelles connaissances
                         et développe ta curiosité.
                     </p>
+
                 </article>
 
+
                 <article class="noesis-feature-card">
-                    <p class="noesis-card-number">02 / AVANCER</p>
-                    <h2 class="noesis-card-title">Progresser</h2>
+
+                    <p class="noesis-card-number">
+                        02 / AVANCER
+                    </p>
+
+                    <h2 class="noesis-card-title">
+                        Progresser
+                    </h2>
+
                     <p class="noesis-card-text">
                         Entraîne ton esprit et développe
                         tes capacités chaque jour.
                     </p>
+
                 </article>
 
+
                 <article class="noesis-feature-card">
-                    <p class="noesis-card-number">03 / ÉVOLUER</p>
-                    <h2 class="noesis-card-title">Réussir</h2>
+
+                    <p class="noesis-card-number">
+                        03 / ÉVOLUER
+                    </p>
+
+                    <h2 class="noesis-card-title">
+                        Réussir
+                    </h2>
+
                     <p class="noesis-card-text">
                         Transforme tes efforts en
                         connaissances durables.
                     </p>
+
                 </article>
 
             </section>
 
-            <button class="noesis-cta"
-                onclick="document.getElementById('parcours').scrollIntoView({ behavior: 'smooth' })">
-                Découvrir mon parcours <span>→</span>
+
+            <!-- BOUTON PRINCIPAL -->
+            <button
+                type="button"
+                class="noesis-cta"
+                onclick="document.getElementById('parcours').scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                })">
+
+                Découvrir mon parcours
+                <span>→</span>
+
             </button>
 
+
+            <!-- SIGNATURE -->
             <p class="noesis-footer-note">
                 UNE PETITE ÉTAPE CHAQUE JOUR.
             </p>
 
         </div>
+
     `;
 
-    document.body.style.background = "#0b0b12";
+    document.body.style.backgroundColor = "#0b0b12";
+
 }
+</script>
+
+</body>
+</html>
