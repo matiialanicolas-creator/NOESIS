@@ -333,7 +333,99 @@ h2 {
 .noesis-brand span:nth-child(5) { animation-delay: 0.9s; }
 .noesis-brand span:nth-child(6) { animation-delay: 1.1s; }
 .noesis-brand span:nth-child(7) { animation-delay: 1.3s; }
+/* PAGE 3 — PARCOURS QUOTIDIEN */
 
+.parcours-screen {
+    min-height: 100vh;
+    padding: 45px 7%;
+    background: #0b0b12;
+    color: #f7f5fb;
+    font-family: 'Manrope', sans-serif;
+}
+
+.parcours-header {
+    max-width: 1100px;
+    margin: 0 auto 65px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.parcours-brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 25px;
+    letter-spacing: 5px;
+    color: #c4b5fd;
+}
+
+.parcours-content {
+    max-width: 950px;
+    margin: 0 auto;
+}
+
+.parcours-label {
+    color: #a78bfa;
+    font-size: 11px;
+    letter-spacing: 4px;
+    margin-bottom: 15px;
+}
+
+.parcours-card {
+    position: relative;
+    overflow: hidden;
+    margin-top: 30px;
+    padding: 40px;
+    border: 1px solid rgba(196, 181, 253, 0.2);
+    border-radius: 24px;
+    background: linear-gradient(
+        135deg,
+        #211b32,
+        #12121d
+    );
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+}
+
+.parcours-card h2 {
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.parcours-card p {
+    color: #aaa6b8;
+    line-height: 1.8;
+    max-width: 550px;
+}
+
+.parcours-button {
+    margin-top: 28px;
+    padding: 16px 28px;
+    border-radius: 50px;
+    background: #c4b5fd;
+    color: #101014;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.parcours-progress {
+    margin-top: 35px;
+    padding: 25px;
+    border-radius: 18px;
+    background: #191824;
+}
+
+.parcours-progress-bar {
+    height: 7px;
+    margin-top: 15px;
+    border-radius: 20px;
+    background: #393442;
+}
+
+.parcours-progress-fill {
+    width: 0%;
+    height: 100%;
+    border-radius: 20px;
+    background: #a78bfa;
+}
 </style>
 <body>
 
@@ -509,7 +601,7 @@ function commencer() {
             <button
                 type="button"
                 class="noesis-cta"
-                onclick="document.getElementById('parcours').scrollIntoView({
+                onclick="ouvrirParcours()"
                     behavior: 'smooth',
                     block: 'start'
                 })">
@@ -531,6 +623,70 @@ function commencer() {
 
     document.body.style.backgroundColor = "#0b0b12";
 
+} 
+function ouvrirParcours() {
+
+    document.body.innerHTML = `
+        <div class="parcours-screen">
+
+            <header class="parcours-header">
+                <div class="parcours-brand">NOESIS.</div>
+                <div>MON ESPACE PERSONNEL</div>
+            </header>
+
+            <main class="parcours-content">
+
+                <p class="parcours-label">
+                    TON ESPACE D'APPRENTISSAGE
+                </p>
+
+                <h1>Bonjour.</h1>
+
+                <p class="noesis-intro">
+                    Chaque jour est une nouvelle occasion
+                    de découvrir et de progresser.
+                </p>
+
+                <section class="parcours-card">
+
+                    <p class="parcours-label">
+                        TON OBJECTIF DU JOUR
+                    </p>
+
+                    <h2>Explore de nouvelles idées.</h2>
+
+                    <p>
+                        Aujourd'hui, prends le temps de découvrir
+                        un nouveau sujet, de comprendre ses idées
+                        et d'enrichir tes connaissances.
+                    </p>
+
+                    <button class="parcours-button">
+                        Commencer mon parcours →
+                    </button>
+
+                </section>
+
+                <section class="parcours-progress">
+
+                    <p class="parcours-label">
+                        TA PROGRESSION
+                    </p>
+
+                    <p>Ton parcours quotidien commence ici.</p>
+
+                    <div class="parcours-progress-bar">
+                        <div class="parcours-progress-fill"></div>
+                    </div>
+
+                </section>
+
+            </main>
+
+        </div>
+    `;
+
+    document.body.style.backgroundColor = "#0b0b12";
 }
 </script>
 
