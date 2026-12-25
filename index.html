@@ -671,6 +671,27 @@ h2 {
     }
 
 }
+/* IMAGE — APPRENDRE */
+
+.image-apprendre {
+    width: 110px;
+    height: 110px;
+    object-fit: contain;
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    z-index: 1;
+    animation: livreFlottant 4s ease-in-out infinite;
+}
+
+@keyframes livreFlottant {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-8px);
+    }
+}
 </style>
 <body>
 
@@ -955,6 +976,7 @@ document.body.innerHTML = `
             <section class="activites-grid">
 
                 <article class="activite-card apprendre">
+                    <img src="noesis-apprendre.png" alt="" class="activite-image image-apprendre">
                     <span>01 — APPRENDRE</span>
                     <h2>Le savoir commence ici.</h2>
                     <p>Leçons, matières scolaires et exercices.</p>
