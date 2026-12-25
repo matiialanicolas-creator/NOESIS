@@ -692,6 +692,169 @@ h2 {
         transform: translateY(-8px);
     }
 }
+/* PAGE 5 — ESPACE APPRENTISSAGE */
+
+.apprendre-screen {
+    min-height: 100vh;
+    padding: 30px 7%;
+    background: #0b0b12;
+    color: #f7f5fb;
+    font-family: 'Manrope', sans-serif;
+}
+
+.apprendre-header {
+    max-width: 1100px;
+    margin: 0 auto 55px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.apprendre-brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 25px;
+    letter-spacing: 5px;
+    color: #c4b5fd;
+}
+
+.apprendre-content {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.apprendre-label {
+    color: #a78bfa;
+    font-size: 11px;
+    letter-spacing: 4px;
+    margin-bottom: 15px;
+}
+
+.apprendre-content h1 {
+    font-size: 42px;
+    margin-bottom: 12px;
+}
+
+.apprendre-intro {
+    color: #aaa6b8;
+    font-size: 14px;
+}
+.matieres-intro {
+    margin-top: 45px;
+    margin-bottom: 25px;
+}
+
+.matieres-intro h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 30px;
+    color: #f7f5fb;
+    margin-bottom: 8px;
+}
+
+.matieres-intro p {
+    color: #aaa6b8;
+    font-size: 13px;
+}
+
+.matieres-search {
+    max-width: 600px;
+    margin-bottom: 30px;
+}
+
+.matieres-search input {
+    width: 100%;
+    padding: 16px 20px;
+    border-radius: 14px;
+    border: 1px solid rgba(196,181,253,0.2);
+    background: #191824;
+    color: white;
+    font-family: 'Manrope', sans-serif;
+    outline: none;
+}
+
+.matieres-search input:focus {
+    border-color: #a78bfa;
+    box-shadow: 0 0 20px rgba(167,139,250,0.12);
+}
+
+.matieres-search input::placeholder {
+    color: #777285;
+}
+.matieres-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 25px;
+}
+
+.matiere-card {
+    position: relative;
+    padding: 25px;
+    min-height: 165px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #211b32, #14131e);
+    border: 1px solid rgba(196,181,253,0.13);
+    transition: 0.4s ease;
+    overflow: hidden;
+}
+
+.matiere-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(196,181,253,0.5);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+}
+
+.matiere-card span {
+    color: #a78bfa;
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+.matiere-card h3 {
+    color: #f7f5fb;
+    font-size: 20px;
+    margin-top: 22px;
+    margin-bottom: 10px;
+}
+
+.matiere-card p {
+    color: #aaa6b8;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+@media (max-width: 800px) {
+    .matieres-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 500px) {
+    .matieres-grid {
+        grid-template-columns: 1fr;
+    }
+}
+.matiere-card {
+    opacity: 0;
+    animation: apparitionMatiere 0.8s ease forwards;
+}
+
+.matiere-card:nth-child(1) { animation-delay: 0.1s; }
+.matiere-card:nth-child(2) { animation-delay: 0.2s; }
+.matiere-card:nth-child(3) { animation-delay: 0.3s; }
+.matiere-card:nth-child(4) { animation-delay: 0.4s; }
+.matiere-card:nth-child(5) { animation-delay: 0.5s; }
+.matiere-card:nth-child(6) { animation-delay: 0.6s; }
+
+@keyframes apparitionMatiere {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
 </style>
 <body>
 
@@ -976,6 +1139,9 @@ document.body.innerHTML = `
             <section class="activites-grid">
 
                 <article class="activite-card apprendre">
+                    <button class="ouvrir-apprendre" onclick="ouvrirApprendre()">
+                     Explorer les matières →
+                     </button>
                     <img src="noesis-apprendre.png" alt="" class="activite-image image-apprendre">
                     <span>01 — APPRENDRE</span>
                     <h2>Le savoir commence ici.</h2>
@@ -1006,6 +1172,82 @@ document.body.innerHTML = `
 `;
 
 document.body.style.backgroundColor = "#0b0b12";
+}
+function ouvrirApprendre() {
+    document.body.innerHTML = `
+    <div class="apprendre-screen">
+
+        <header class="apprendre-header">
+            <div class="apprendre-brand">NOESIS.</div>
+            <div>ESPACE APPRENTISSAGE</div>
+        </header>
+
+        <main class="apprendre-content">
+
+            <p class="apprendre-label">TON ESPACE DE CONNAISSANCES</p>
+
+            <h1>Apprendre, sans limites.</h1>
+                
+            </p>
+            <p class="apprendre-intro">
+    Choisis une matière et avance à ton rythme.
+</p>
+
+<div class="matieres-intro">
+    <h2>Explore les domaines du savoir.</h2>
+    <p>Une bibliothèque de connaissances qui évolue avec toi.</p>
+</div>
+
+<div class="matieres-search">
+    <input type="text" placeholder="Rechercher une matière ou un domaine...">
+</div>
+
+<section class="matieres-grid">
+
+    <article class="matiere-card">
+        <span>01</span>
+        <h3>Scolaire</h3>
+        <p>Les matières de l'école et du collège au lycée.</p>
+    </article>
+
+    <article class="matiere-card">
+        <span>02</span>
+        <h3>Universitaire</h3>
+        <p>Explore les grandes disciplines académiques.</p>
+    </article>
+
+    <article class="matiere-card">
+        <span>03</span>
+        <h3>Sciences</h3>
+        <p>Comprends le monde et ses phénomènes.</p>
+    </article>
+
+    <article class="matiere-card">
+        <span>04</span>
+        <h3>Langues</h3>
+        <p>Découvre de nouvelles langues et cultures.</p>
+    </article>
+
+    <article class="matiere-card">
+        <span>05</span>
+        <h3>Culture générale</h3>
+        <p>Enrichis tes connaissances sur le monde.</p>
+    </article>
+
+    <article class="matiere-card">
+        <span>06</span>
+        <h3>Informatique</h3>
+        <p>Découvre le numérique et la programmation.</p>
+    </article>
+
+</section>
+
+        </main>
+    </div>
+`;
+
+document.body.style.backgroundColor = "#0b0b12";
+
 }
 </script>
 
