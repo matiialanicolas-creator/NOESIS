@@ -449,6 +449,228 @@ h2 {
         transform: translateX(0);
     }
 }
+/* PAGE 4 — UNIVERS D'APPRENTISSAGE */
+
+.activites-screen {
+    min-height: 100vh;
+    padding: 30px 7%;
+    background: #0b0b12;
+    color: #f7f5fb;
+    font-family: 'Manrope', sans-serif;
+}
+
+.activites-header {
+    max-width: 1100px;
+    margin: 0 auto 35px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.activites-brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 25px;
+    letter-spacing: 5px;
+    color: #c4b5fd;
+}
+
+.activites-content {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.activites-label {
+    color: #a78bfa;
+    font-size: 11px;
+    letter-spacing: 4px;
+    margin-bottom: 12px;
+}
+
+.activites-content h1 {
+    font-size: 42px;
+    margin: 0 0 12px;
+}
+
+.activites-intro {
+    color: #aaa6b8;
+    font-size: 14px;
+}
+.activites-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+    margin-top: 35px;
+}
+
+.activite-card {
+    position: relative;
+    min-height: 190px;
+    padding: 28px;
+    border-radius: 22px;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.10);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.activite-card:hover {
+    transform: translateY(-7px);
+}
+
+.activite-card span {
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+.activite-card h2 {
+    font-size: 25px;
+    margin-top: 28px;
+    margin-bottom: 10px;
+}
+
+.activite-card p {
+    color: #c1bdcc;
+    font-size: 13px;
+    line-height: 1.7;
+}
+/* COULEURS DES 4 UNIVERS */
+
+.apprendre {
+    background: linear-gradient(135deg, #292044, #151321);
+}
+
+.fiches {
+    background: linear-gradient(135deg, #183044, #111923);
+}
+
+.decouvrir {
+    background: linear-gradient(135deg, #40301e, #1d1712);
+}
+
+.reflechir {
+    background: linear-gradient(135deg, #1c382f, #111d19);
+}
+/* EFFET LUMINEUX DES CARTES */
+
+.activite-card::before {
+    content: "";
+    position: absolute;
+    top: -80px;
+    right: -80px;
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.08);
+    filter: blur(35px);
+    transition: 0.5s ease;
+}
+
+.activite-card:hover::before {
+    transform: scale(1.5);
+    background: rgba(196,181,253,0.18);
+}
+/* ANIMATION D'APPARITION DES CARTES */
+
+.activite-card {
+    opacity: 0;
+    animation: apparitionCarte 0.8s ease forwards;
+}
+
+.activite-card:nth-child(1) {
+    animation-delay: 0.1s;
+}
+
+.activite-card:nth-child(2) {
+    animation-delay: 0.25s;
+}
+
+.activite-card:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+.activite-card:nth-child(4) {
+    animation-delay: 0.55s;
+}
+
+@keyframes apparitionCarte {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+/* INTERACTION AU SURVOL */
+
+.activite-card:hover {
+    transform: translateY(-7px) scale(1.02);
+    border-color: rgba(196,181,253,0.5);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+}
+/* REFLET LUMINEUX AU SURVOL */
+
+.activite-card {
+    isolation: isolate;
+}
+
+.activite-card::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(
+        110deg,
+        transparent,
+        rgba(255,255,255,0.08),
+        transparent
+    );
+    transform: skewX(-20deg);
+    transition: left 0.7s ease;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.activite-card:hover::after {
+    left: 150%;
+}
+/* CONTENU AU-DESSUS DES EFFETS */
+
+.activite-card span,
+.activite-card h2,
+.activite-card p {
+    position: relative;
+    z-index: 1;
+}
+/* ADAPTATION AUX ÉCRANS MOBILES */
+
+@media (max-width: 700px) {
+
+    .activites-screen {
+        padding: 25px 5%;
+    }
+
+    .activites-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .activites-content h1 {
+        font-size: 32px;
+    }
+
+    .activite-card {
+        min-height: 160px;
+        padding: 22px;
+    }
+
+    .activite-card h2 {
+        font-size: 22px;
+    }
+
+}
 </style>
 <body>
 
@@ -684,7 +906,7 @@ function ouvrirParcours() {
                         et d'enrichir tes connaissances.
                     </p>
 
-                    <button class="parcours-button">
+                    <button class="parcours-button" onclick="ouvrirActivites()">
                         Commencer mon parcours →
                     </button>
 
@@ -710,6 +932,58 @@ function ouvrirParcours() {
     `;
 
     document.body.style.backgroundColor = "#0b0b12";
+}
+function ouvrirActivites() {
+document.body.innerHTML = `
+    <div class="activites-screen">
+
+        <header class="activites-header">
+            <div class="activites-brand">NOESIS.</div>
+            <div>MON PARCOURS</div>
+        </header>
+
+        <main class="activites-content">
+
+            <p class="activites-label">TON UNIVERS D'APPRENTISSAGE</p>
+
+            <h1>Explore tes connaissances.</h1>
+
+            <p class="activites-intro">
+                Apprends, découvre et développe ton esprit.
+            </p>
+
+            <section class="activites-grid">
+
+                <article class="activite-card apprendre">
+                    <span>01 — APPRENDRE</span>
+                    <h2>Le savoir commence ici.</h2>
+                    <p>Leçons, matières scolaires et exercices.</p>
+                </article>
+
+                <article class="activite-card fiches">
+                    <span>02 — FICHES DE RÉVISION</span>
+                    <h2>L'essentiel, autrement.</h2>
+                    <p>Des fiches claires pour mieux réviser.</p>
+                </article>
+
+                <article class="activite-card decouvrir">
+                    <span>03 — DÉCOUVRIR</span>
+                    <h2>Le monde est à explorer.</h2>
+                    <p>Sciences, histoire et culture générale.</p>
+                </article>
+
+                <article class="activite-card reflechir">
+                    <span>04 — RÉFLÉCHIR</span>
+                    <h2>Penser au-delà des réponses.</h2>
+                    <p>Philosophie et esprit critique.</p>
+                </article>
+
+            </section>
+        </main>
+    </div>
+`;
+
+document.body.style.backgroundColor = "#0b0b12";
 }
 </script>
 
