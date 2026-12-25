@@ -1247,6 +1247,15 @@ function ouvrirApprendre() {
 `;
 
 document.body.style.backgroundColor = "#0b0b12";
+document.querySelector(".matieres-search input").addEventListener("input", function() {
+    const recherche = this.value.toLowerCase();
+
+    document.querySelectorAll(".matiere-card").forEach(function(carte) {
+        carte.style.display = carte.textContent.toLowerCase().includes(recherche)
+            ? "block"
+            : "none";
+    });
+});
 
 }
 </script>
