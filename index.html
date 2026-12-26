@@ -228,18 +228,8 @@ h2 {
     gap: 16px;
 }
 
-.noesis-feature-card {
-    padding: 16px 18px;
-    text-align: left;
-    background: linear-gradient(
-        180deg,
-        rgba(255,255,255,0.045),
-        rgba(255,255,255,0.015)
-    );
-    border: 1px solid rgba(255,255,255,0.09);
-    border-radius: 18px;
-    transition: 0.3s ease;
-}
+
+
 
 .noesis-feature-card:hover {
     transform: translateY(-5px);
@@ -1289,6 +1279,30 @@ input:focus-visible,
         transition-duration: 0.01ms !important;
     }
 }
+.matiere-number {
+    display: block;
+    margin-bottom: 10px;
+    font-family: 'Manrope', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    color: #a78bfa;
+    opacity: 0.85;
+}
+.matiere-symbol {
+    display: block;
+    font-size: 22px;
+    color: #a78bfa;
+    margin-bottom: 12px;
+    opacity: 0.8;
+    transition: all 0.35s ease;
+}
+
+.noesis-feature-card:hover .matiere-symbol {
+    transform: translateY(-3px);
+    opacity: 1;
+    color: #c4b5fd;
+}
 
 </style>
 
@@ -1812,8 +1826,10 @@ function ouvrirMatiere(matiere) {
                  </button>
                 <div class="noesis-feature-card"
                  onclick="ouvrirSection('cours', '${matiere}')"
-                style="cursor:pointer;">
-
+                 style="cursor:pointer;">
+                 
+                 <span class="matiere-symbol">✧</span> 
+     <span class="matiere-number">01 / APPRENDRE</span>
     <h2>Mes cours</h2>
     <p>Retrouve tes leçons et notions essentielles.</p>
 
@@ -1821,7 +1837,8 @@ function ouvrirMatiere(matiere) {
                 <<div class="noesis-feature-card"
                 onclick="ouvrirSection('fiches', '${matiere}')"
                 style="cursor:pointer;">
-
+                <span class="matiere-symbol">◇</span>
+                <span class="matiere-number">02 / MÉMORISER</span>
                  <h2>Fiches de révision</h2>
                 <p>Révise les notions importantes de cette matière.</p>
 
@@ -1829,7 +1846,8 @@ function ouvrirMatiere(matiere) {
                 <<div class="noesis-feature-card"
      onclick="ouvrirSection('exercices', '${matiere}')"
      style="cursor:pointer;">
-
+     <span class="matiere-symbol">⌁</span>
+    <span class="matiere-number">03 / S'ENTRAÎNER</span>
     <h2>Exercices</h2>
     <p>Entraîne-toi pour progresser.</p>
 
