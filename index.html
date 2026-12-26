@@ -1759,32 +1759,31 @@ function ouvrirTroisieme() {
 
                 <section class="troisieme-matieres">
 
-                    <article class="troisieme-matiere">
+                    <article class="troisieme-matiere" onclick="ouvrirMatiere('Français')">
                         <span>01 — LANGUE</span>
                         <h2>Français</h2>
                     </article>
 
-                    <article class="troisieme-matiere">
+                    <article class="troisieme-matiere" onclick="ouvrirMatiere('Mathematiques')">
                         <span>02 — SCIENCES</span>
                         <h2>Mathématiques</h2>
                     </article>
-
-                    <article class="troisieme-matiere">
+                    <article class="troisieme-matiere" onclick="ouvrirMatiere('Histoire-geographie')">
                         <span>03 — HISTOIRE</span>
                         <h2>Histoire-Géographie</h2>
                     </article>
 
-                    <article class="troisieme-matiere">
+                    <article class="troisieme-matiere" onclick="ouvrirMatiere('Physique-chimie')">
                         <span>04 — SCIENCES</span>
                         <h2>Physique-Chimie</h2>
                     </article>
 
-                    <article class="troisieme-matiere">
+                    <article class="troisieme-matiere" onclick="ouvrirMatiere('S.V.T')">
                         <span>05 — SCIENCES</span>
                         <h2>SVT</h2>
                     </article>
 
-                    <article class="troisieme-matiere">
+                    <article class="troisieme-matiere" onclick="ouvrirMatiere('Anglais')">
                         <span>06 — LANGUE</span>
                         <h2>Anglais</h2>
                     </article>
@@ -1796,7 +1795,78 @@ function ouvrirTroisieme() {
 
     document.body.style.backgroundColor = "#0b0b12";
 }
+function ouvrirMatiere(matiere) {
+    document.body.innerHTML = `
+        <div class="noesis-screen">
+            <header class="noesis-topbar">
+                <div class="noesis-brand">NOESIS.</div>
+                <div>ESPACE SCOLAIRE — 3ÈME</div>
+            </header>
 
+            <main class="noesis-content">
+                <p class="noesis-label">TON ESPACE D'APPRENTISSAGE</p>
+                <h1>${matiere}</h1>
+                <p>Bienvenue dans ton espace de révision.</p>
+                <button onclick="ouvrirScolaire()" class="parcours-button">
+                ← Retour aux matières
+                 </button>
+                <div class="noesis-feature-card"
+                 onclick="ouvrirSection('cours', '${matiere}')"
+                style="cursor:pointer;">
+
+    <h2>Mes cours</h2>
+    <p>Retrouve tes leçons et notions essentielles.</p>
+
+</div>
+                <<div class="noesis-feature-card"
+                onclick="ouvrirSection('fiches', '${matiere}')"
+                style="cursor:pointer;">
+
+                 <h2>Fiches de révision</h2>
+                <p>Révise les notions importantes de cette matière.</p>
+
+</div>
+                <<div class="noesis-feature-card"
+     onclick="ouvrirSection('exercices', '${matiere}')"
+     style="cursor:pointer;">
+
+    <h2>Exercices</h2>
+    <p>Entraîne-toi pour progresser.</p>
+
+                 </div>
+            </main>
+        </div>
+    `;
+}
+function ouvrirSection(section, matiere) {
+
+    document.body.innerHTML = `
+        <div class="noesis-screen">
+
+            <header class="noesis-topbar">
+                <div class="noesis-brand">NOESIS.</div>
+                <div>ESPACE SCOLAIRE — 3ÈME</div>
+            </header>
+
+            <main class="noesis-content">
+
+                <p class="noesis-label">${matiere}</p>
+
+                <h1>${section === 'cours' ? 'Mes cours' : section}</h1>
+
+                <button class="parcours-button" onclick="ouvrirMatiere('${matiere}')">
+                    ← Retour à ${matiere}
+                </button>
+
+                <div class="noesis-feature-card">
+                    <h2>Contenu à venir</h2>
+                    <p>Les contenus de cette rubrique seront bientôt disponibles.</p>
+                </div>
+
+            </main>
+        </div>
+    `;
+}
 </script>
 
 </body>
