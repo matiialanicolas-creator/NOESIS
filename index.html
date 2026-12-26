@@ -1304,6 +1304,128 @@ input:focus-visible,
     color: #c4b5fd;
 }
 
+/* CARTES DES MATIÈRES NOESIS */
+
+.matiere-options {
+    width: 100%;
+    max-width: 980px;
+    margin: 45px auto 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.matiere-option-card {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    width: 100%;
+    min-height: 125px;
+    padding: 24px 30px;
+
+    text-align: left;
+    background: linear-gradient(
+        110deg,
+        rgba(255,255,255,0.045),
+        rgba(167,139,250,0.035),
+        rgba(255,255,255,0.012)
+    );
+
+    border: 1px solid rgba(255,255,255,0.10);
+    border-radius: 16px;
+
+    cursor: pointer;
+    transition: all 0.35s ease;
+}
+
+.matiere-option-card:hover {
+    transform: translateX(5px);
+    border-color: rgba(167,139,250,0.48);
+
+    box-shadow: 0 8px 30px rgba(167,139,250,0.07);
+}
+
+.matiere-option-symbol {
+    font-size: 30px;
+    color: #c4b5fd;
+    width: 42px;
+    text-align: center;
+}
+
+.matiere-option-info {
+    flex: 1;
+}
+
+.matiere-option-info .matiere-number {
+    display: block;
+    font-family: 'Manrope', sans-serif;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: #a78bfa;
+    margin-bottom: 7px;
+}
+
+.matiere-option-info h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 29px;
+    font-weight: 500;
+    color: #f5f0ff;
+    margin: 0 0 4px;
+}
+
+.matiere-option-info p {
+    font-family: 'Manrope', sans-serif;
+    font-size: 13px;
+    color: rgba(255,255,255,0.65);
+    margin: 0;
+}
+
+.matiere-option-arrow {
+    font-size: 22px;
+    color: #a78bfa;
+    transition: transform 0.3s ease;
+}
+
+.matiere-option-card:hover .matiere-option-arrow {
+    transform: translate(4px, -4px);
+}
+
+.matiere-section-content {
+    max-width: 980px;
+    margin: 45px auto;
+    padding: 35px;
+    border: 1px solid rgba(255,255,255,0.10);
+    border-radius: 16px;
+    background: rgba(255,255,255,0.025);
+}
+
+.matiere-section-content h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 30px;
+    color: #f5f0ff;
+}
+
+.matiere-section-content p {
+    font-family: 'Manrope', sans-serif;
+    color: rgba(255,255,255,0.65);
+}
+
+@media (max-width: 600px) {
+    .matiere-option-card {
+        padding: 18px;
+        gap: 14px;
+    }
+
+    .matiere-option-info h2 {
+        font-size: 24px;
+    }
+
+    .matiere-option-info p {
+        font-size: 11px;
+    }
+}
+
+
 </style>
 
 <body>
@@ -1809,54 +1931,93 @@ function ouvrirTroisieme() {
 
     document.body.style.backgroundColor = "#0b0b12";
 }
+
 function ouvrirMatiere(matiere) {
     document.body.innerHTML = `
         <div class="noesis-screen">
+
             <header class="noesis-topbar">
                 <div class="noesis-brand">NOESIS.</div>
                 <div>ESPACE SCOLAIRE — 3ÈME</div>
             </header>
 
             <main class="noesis-content">
-                <p class="noesis-label">TON ESPACE D'APPRENTISSAGE</p>
+
+                <p class="noesis-label">
+                    TON ESPACE D'APPRENTISSAGE
+                </p>
+
                 <h1>${matiere}</h1>
+
                 <p>Bienvenue dans ton espace de révision.</p>
-                <button onclick="ouvrirScolaire()" class="parcours-button">
-                ← Retour aux matières
-                 </button>
-                <div class="noesis-feature-card"
-                 onclick="ouvrirSection('cours', '${matiere}')"
-                 style="cursor:pointer;">
-                 
-                 <span class="matiere-symbol">✧</span> 
-     <span class="matiere-number">01 / APPRENDRE</span>
-    <h2>Mes cours</h2>
-    <p>Retrouve tes leçons et notions essentielles.</p>
 
-</div>
-                <<div class="noesis-feature-card"
-                onclick="ouvrirSection('fiches', '${matiere}')"
-                style="cursor:pointer;">
-                <span class="matiere-symbol">◇</span>
-                <span class="matiere-number">02 / MÉMORISER</span>
-                 <h2>Fiches de révision</h2>
-                <p>Révise les notions importantes de cette matière.</p>
+                <button
+                    onclick="ouvrirTroisieme()"
+                    class="parcours-button">
+                    ← Retour aux matières
+                </button>
 
-</div>
-                <<div class="noesis-feature-card"
-     onclick="ouvrirSection('exercices', '${matiere}')"
-     style="cursor:pointer;">
-     <span class="matiere-symbol">⌁</span>
-    <span class="matiere-number">03 / S'ENTRAÎNER</span>
-    <h2>Exercices</h2>
-    <p>Entraîne-toi pour progresser.</p>
+                <section class="matiere-options">
 
-                 </div>
+                    <article class="matiere-option-card"
+                        onclick="ouvrirSection('cours', '${matiere}')">
+
+                        <span class="matiere-option-symbol">✧</span>
+
+                        <div class="matiere-option-info">
+                            <span class="matiere-number">01 / APPRENDRE</span>
+                            <h2>Mes cours</h2>
+                            <p>Retrouve tes leçons et notions essentielles.</p>
+                        </div>
+
+                        <span class="matiere-option-arrow">↗</span>
+                    </article>
+
+                    <article class="matiere-option-card"
+                        onclick="ouvrirSection('fiches', '${matiere}')">
+
+                        <span class="matiere-option-symbol">◇</span>
+
+                        <div class="matiere-option-info">
+                            <span class="matiere-number">02 / MÉMORISER</span>
+                            <h2>Fiches de révision</h2>
+                            <p>Révise les notions importantes de cette matière.</p>
+                        </div>
+
+                        <span class="matiere-option-arrow">↗</span>
+                    </article>
+
+                    <article class="matiere-option-card"
+                        onclick="ouvrirSection('exercices', '${matiere}')">
+
+                        <span class="matiere-option-symbol">⌁</span>
+
+                        <div class="matiere-option-info">
+                            <span class="matiere-number">03 / S'ENTRAÎNER</span>
+                            <h2>Exercices</h2>
+                            <p>Entraîne-toi pour progresser.</p>
+                        </div>
+
+                        <span class="matiere-option-arrow">↗</span>
+                    </article>
+
+                </section>
+
             </main>
         </div>
     `;
+
+    document.body.style.backgroundColor = "#0b0b12";
 }
+
+
 function ouvrirSection(section, matiere) {
+
+    const titres = {
+        cours: "Mes cours",
+        fiches: "Fiches de révision",
+        exercices: "Exercices"
+    };
 
     document.body.innerHTML = `
         <div class="noesis-screen">
@@ -1870,22 +2031,29 @@ function ouvrirSection(section, matiere) {
 
                 <p class="noesis-label">${matiere}</p>
 
-                <h1>${section === 'cours' ? 'Mes cours' : section}</h1>
+                <h1>${titres[section]}</h1>
 
-                <button class="parcours-button" onclick="ouvrirMatiere('${matiere}')">
+                <p class="noesis-intro">
+                    Ton espace de travail et de progression.
+                </p>
+
+                <button class="parcours-button"
+                    onclick="ouvrirMatiere('${matiere}')">
                     ← Retour à ${matiere}
                 </button>
 
-                <div class="noesis-feature-card">
-                    <h2>Contenu à venir</h2>
-                    <p>Les contenus de cette rubrique seront bientôt disponibles.</p>
+                <div class="matiere-section-content">
+                    <p class="matiere-number">BIENTÔT DISPONIBLE</p>
+                    <h2>Prépare-toi à apprendre autrement.</h2>
+                    <p>
+                        Les contenus de cette rubrique seront
+                        progressivement intégrés à NOESIS.
+                    </p>
                 </div>
 
             </main>
         </div>
     `;
-}
-</script>
 
-</body>
-</html>
+    document.body.style.backgroundColor = "#0b0b12";
+}
