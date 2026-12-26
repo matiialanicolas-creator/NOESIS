@@ -1180,9 +1180,10 @@ h2 {
     }
 }
 </style>
+
 <body>
 
-<header>
+    <header>
         <div class="logo">NOESIS.</div>
         <div class="tag">APPRENDRE · COMPRENDRE · PROGRESSER</div>
     </header>
@@ -1203,111 +1204,52 @@ h2 {
         <button onclick="commencer()">
             Commencer
         </button>
-        <section class="classes-grid">
-
-    <article class="classe-card">
-        <span>01 — PREMIÈRE ANNÉE</span>
-        <h2>6e</h2>
-        <p>Découvre les bases et les matières du collège.</p>
-    </article>
-
-    <article class="classe-card">
-        <span>02 — DEUXIÈME ANNÉE</span>
-        <h2>5e</h2>
-        <p>Consolide tes connaissances et progresse.</p>
-    </article>
-
-    <article class="classe-card">
-        <span>03 — TROISIÈME ANNÉE</span>
-        <h2>4e</h2>
-        <p>Approfondis tes apprentissages.</p>
-    </article>
-
-    <article class="classe-card" onclick="ouvrirTroisieme()">
-        <span>04 — QUATRIÈME ANNÉE</span>
-        <h2>3e</h2>
-        <p>Prépare-toi au brevet et à la suite.</p>
-    </article>
-
-</section>
     </main>
 
     <footer>
         © 2026 NOESIS — Tous droits réservés.
-   </footer>
+    </footer>
 
 <script>
+
 function commencer() {
-
     document.body.innerHTML = `
-
         <div class="noesis-screen">
 
-            <!-- BARRE DE NAVIGATION -->
             <header class="noesis-topbar">
-
                 <div class="noesis-brand">
-                    <span>N</span>
-                    <span>O</span>
-                    <span>E</span>
-                    <span>S</span>
-                    <span>I</span>
-                    <span>S</span>
-                    <span>.</span>
+                    <span>N</span><span>O</span><span>E</span>
+                    <span>S</span><span>I</span><span>S</span><span>.</span>
                 </div>
 
                 <div class="noesis-kicker">
                     APPRENDRE · COMPRENDRE · PROGRESSER
                 </div>
-
             </header>
 
-
-            <!-- SECTION DE BIENVENUE -->
             <section class="noesis-hero">
 
                 <div class="noesis-emblem">
-
                     <svg viewBox="0 0 64 64"
                          fill="none"
-                         xmlns="http://www.w3.org/2000/svg"
-                         role="img"
-                         aria-label="Symbole NOESIS">
+                         xmlns="http://www.w3.org/2000/svg">
 
-                        <circle
-                            cx="32"
-                            cy="32"
-                            r="24"
-                            stroke="#c4b5fd"
-                            stroke-width="1"
-                        />
+                        <circle cx="32" cy="32" r="24"
+                            stroke="#c4b5fd" stroke-width="1"/>
 
-                        <path
-                            d="M23 44V20L41 44V20"
+                        <path d="M23 44V20L41 44V20"
                             stroke="#c4b5fd"
                             stroke-width="2"
                             stroke-linecap="round"
-                            stroke-linejoin="round"
-                        />
+                            stroke-linejoin="round"/>
 
-                        <circle
-                            cx="49"
-                            cy="15"
-                            r="3"
-                            fill="#a78bfa"
-                        />
-
+                        <circle cx="49" cy="15" r="3" fill="#a78bfa"/>
                     </svg>
-
                 </div>
 
-                <p class="noesis-overline">
-                    UN ESPACE POUR APPRENDRE
-                </p>
+                <p class="noesis-overline">UN ESPACE POUR APPRENDRE</p>
 
-                <h1 class="screen-heading">
-                    Bienvenue.
-                </h1>
+                <h1 class="screen-heading">Bienvenue.</h1>
 
                 <p class="noesis-intro">
                     Ton parcours vers une meilleure connaissance
@@ -1317,95 +1259,53 @@ function commencer() {
 
             </section>
 
-
-            <!-- LES TROIS PILIERS DE NOESIS -->
-            <section class="noesis-feature-grid" id="parcours">
+            <section class="noesis-feature-grid">
 
                 <article class="noesis-feature-card">
-
-                    <p class="noesis-card-number">
-                        01 / DÉCOUVRIR
-                    </p>
-
-                    <h2 class="noesis-card-title">
-                        Apprendre
-                    </h2>
-
+                    <p class="noesis-card-number">01 / DÉCOUVRIR</p>
+                    <h2 class="noesis-card-title">Apprendre</h2>
                     <p class="noesis-card-text">
                         Explore de nouvelles connaissances
                         et développe ta curiosité.
                     </p>
-
                 </article>
 
-
                 <article class="noesis-feature-card">
-
-                    <p class="noesis-card-number">
-                        02 / AVANCER
-                    </p>
-
-                    <h2 class="noesis-card-title">
-                        Progresser
-                    </h2>
-
+                    <p class="noesis-card-number">02 / AVANCER</p>
+                    <h2 class="noesis-card-title">Progresser</h2>
                     <p class="noesis-card-text">
                         Entraîne ton esprit et développe
                         tes capacités chaque jour.
                     </p>
-
                 </article>
 
-
                 <article class="noesis-feature-card">
-
-                    <p class="noesis-card-number">
-                        03 / ÉVOLUER
-                    </p>
-
-                    <h2 class="noesis-card-title">
-                        Réussir
-                    </h2>
-
+                    <p class="noesis-card-number">03 / ÉVOLUER</p>
+                    <h2 class="noesis-card-title">Réussir</h2>
                     <p class="noesis-card-text">
                         Transforme tes efforts en
                         connaissances durables.
                     </p>
-
                 </article>
 
             </section>
 
-
-            <!-- BOUTON PRINCIPAL -->
-            <button
-                type="button"
-                class="noesis-cta"
-                onclick="ouvrirParcours()"
-                    behavior: 'smooth',
-                    block: 'start'
-                })">
-
-                Découvrir mon parcours
-                <span>→</span>
-
+            <button type="button" class="noesis-cta"
+                onclick="ouvrirParcours()">
+                Découvrir mon parcours <span>→</span>
             </button>
 
-
-            <!-- SIGNATURE -->
             <p class="noesis-footer-note">
                 UNE PETITE ÉTAPE CHAQUE JOUR.
             </p>
 
         </div>
-
     `;
 
     document.body.style.backgroundColor = "#0b0b12";
+}
 
-} 
 function ouvrirParcours() {
-
     document.body.innerHTML = `
         <div class="parcours-screen">
 
@@ -1416,9 +1316,7 @@ function ouvrirParcours() {
 
             <main class="parcours-content">
 
-                <p class="parcours-label">
-                    TON ESPACE D'APPRENTISSAGE
-                </p>
+                <p class="parcours-label">TON ESPACE D'APPRENTISSAGE</p>
 
                 <h1>Bonjour.</h1>
 
@@ -1428,10 +1326,7 @@ function ouvrirParcours() {
                 </p>
 
                 <section class="parcours-card">
-
-                    <p class="parcours-label">
-                        TON OBJECTIF DU JOUR
-                    </p>
+                    <p class="parcours-label">TON OBJECTIF DU JOUR</p>
 
                     <h2>Explore de nouvelles idées.</h2>
 
@@ -1441,308 +1336,345 @@ function ouvrirParcours() {
                         et d'enrichir tes connaissances.
                     </p>
 
-                    <button class="parcours-button" onclick="ouvrirActivites()">
+                    <button class="parcours-button"
+                        onclick="ouvrirActivites()">
                         Commencer mon parcours →
                     </button>
-
                 </section>
 
                 <section class="parcours-progress">
-
-                    <p class="parcours-label">
-                        TA PROGRESSION
-                    </p>
-
+                    <p class="parcours-label">TA PROGRESSION</p>
                     <p>Ton parcours quotidien commence ici.</p>
 
                     <div class="parcours-progress-bar">
                         <div class="parcours-progress-fill"></div>
                     </div>
-
                 </section>
 
             </main>
-
         </div>
     `;
 
     document.body.style.backgroundColor = "#0b0b12";
 }
+
 function ouvrirActivites() {
-document.body.innerHTML = `
-    <div class="activites-screen">
+    document.body.innerHTML = `
+        <div class="activites-screen">
 
-        <header class="activites-header">
-            <div class="activites-brand">NOESIS.</div>
-            <div>MON PARCOURS</div>
-        </header>
+            <header class="activites-header">
+                <div class="activites-brand">NOESIS.</div>
+                <div>MON PARCOURS</div>
+            </header>
 
-        <main class="activites-content">
+            <main class="activites-content">
 
-            <p class="activites-label">TON UNIVERS D'APPRENTISSAGE</p>
+                <p class="activites-label">
+                    TON UNIVERS D'APPRENTISSAGE
+                </p>
 
-            <h1>Explore tes connaissances.</h1>
+                <h1>Explore tes connaissances.</h1>
 
-            <p class="activites-intro">
-                Apprends, découvre et développe ton esprit.
-            </p>
+                <p class="activites-intro">
+                    Apprends, découvre et développe ton esprit.
+                </p>
 
-            <section class="activites-grid">
+                <section class="activites-grid">
 
-                <article class="activite-card apprendre">
-                    <button class="ouvrir-apprendre" onclick="ouvrirApprendre()">
-                     Explorer les matières →
-                     </button>
-                    <img src="noesis-apprendre.png" alt="" class="activite-image image-apprendre">
-                    <span>01 — APPRENDRE</span>
-                    <h2>Le savoir commence ici.</h2>
-                    <p>Leçons, matières scolaires et exercices.</p>
-                </article>
+                    <article class="activite-card apprendre">
+                        <button class="ouvrir-apprendre"
+                            onclick="ouvrirApprendre()">
+                            Explorer les matières →
+                        </button>
 
-                <article class="activite-card fiches">
-                    <span>02 — FICHES DE RÉVISION</span>
-                    <h2>L'essentiel, autrement.</h2>
-                    <p>Des fiches claires pour mieux réviser.</p>
-                </article>
+                        <img src="noesis-apprendre.png"
+                            alt="" class="activite-image image-apprendre">
 
-                <article class="activite-card decouvrir">
-                    <span>03 — DÉCOUVRIR</span>
-                    <h2>Le monde est à explorer.</h2>
-                    <p>Sciences, histoire et culture générale.</p>
-                </article>
+                        <span>01 — APPRENDRE</span>
+                        <h2>Le savoir commence ici.</h2>
+                        <p>Leçons, matières scolaires et exercices.</p>
+                    </article>
 
-                <article class="activite-card reflechir">
-                    <span>04 — RÉFLÉCHIR</span>
-                    <h2>Penser au-delà des réponses.</h2>
-                    <p>Philosophie et esprit critique.</p>
-                </article>
+                    <article class="activite-card fiches">
+                        <span>02 — FICHES DE RÉVISION</span>
+                        <h2>L'essentiel, autrement.</h2>
+                        <p>Des fiches claires pour mieux réviser.</p>
+                    </article>
 
-            </section>
-        </main>
-    </div>
-`;
+                    <article class="activite-card decouvrir">
+                        <span>03 — DÉCOUVRIR</span>
+                        <h2>Le monde est à explorer.</h2>
+                        <p>Sciences, histoire et culture générale.</p>
+                    </article>
 
-document.body.style.backgroundColor = "#0b0b12";
+                    <article class="activite-card reflechir">
+                        <span>04 — RÉFLÉCHIR</span>
+                        <h2>Penser au-delà des réponses.</h2>
+                        <p>Philosophie et esprit critique.</p>
+                    </article>
+
+                </section>
+            </main>
+        </div>
+    `;
+
+    document.body.style.backgroundColor = "#0b0b12";
 }
+
 function ouvrirApprendre() {
     document.body.innerHTML = `
-    <div class="apprendre-screen">
+        <div class="apprendre-screen">
 
-        <header class="apprendre-header">
-            <div class="apprendre-brand">NOESIS.</div>
-            <div>ESPACE APPRENTISSAGE</div>
-        </header>
+            <header class="apprendre-header">
+                <div class="apprendre-brand">NOESIS.</div>
+                <div>ESPACE APPRENTISSAGE</div>
+            </header>
 
-        <main class="apprendre-content">
+            <main class="apprendre-content">
 
-            <p class="apprendre-label">TON ESPACE DE CONNAISSANCES</p>
+                <p class="apprendre-label">
+                    TON ESPACE DE CONNAISSANCES
+                </p>
 
-            <h1>Apprendre, sans limites.</h1>
-                
-            </p>
-            <p class="apprendre-intro">
-    Choisis une matière et avance à ton rythme.
-</p>
+                <h1>Apprendre, sans limites.</h1>
 
-<div class="matieres-intro">
-    <h2>Explore les domaines du savoir.</h2>
-    <p>Une bibliothèque de connaissances qui évolue avec toi.</p>
-</div>
+                <p class="apprendre-intro">
+                    Choisis une matière et avance à ton rythme.
+                </p>
 
-<div class="matieres-search">
-    <input type="text" placeholder="Rechercher une matière ou un domaine...">
-</div>
+                <div class="matieres-intro">
+                    <h2>Explore les domaines du savoir.</h2>
+                    <p>Une bibliothèque de connaissances qui évolue avec toi.</p>
+                </div>
 
-<section class="matieres-grid">
+                <div class="matieres-search">
+                    <input type="text"
+                        placeholder="Rechercher une matière ou un domaine...">
+                </div>
 
-    <article class="matiere-card" onclick="ouvrirScolaire()
-        <span>01</span>
-        <h3>Scolaire</h3>
-        <p>Les matières de l'école et du collège au lycée.</p>
-    </article>
+                <section class="matieres-grid">
 
-    <article class="matiere-card">
-        <span>02</span>
-        <h3>Universitaire</h3>
-        <p>Explore les grandes disciplines académiques.</p>
-    </article>
+                    <article class="matiere-card"
+                        onclick="ouvrirScolaire()">
+                        <span>01</span>
+                        <h3>Scolaire</h3>
+                        <p>Les matières de l'école et du collège au lycée.</p>
+                    </article>
 
-    <article class="matiere-card">
-        <span>03</span>
-        <h3>Sciences</h3>
-        <p>Comprends le monde et ses phénomènes.</p>
-    </article>
+                    <article class="matiere-card">
+                        <span>02</span>
+                        <h3>Universitaire</h3>
+                        <p>Explore les grandes disciplines académiques.</p>
+                    </article>
 
-    <article class="matiere-card">
-        <span>04</span>
-        <h3>Langues</h3>
-        <p>Découvre de nouvelles langues et cultures.</p>
-    </article>
+                    <article class="matiere-card">
+                        <span>03</span>
+                        <h3>Sciences</h3>
+                        <p>Comprends le monde et ses phénomènes.</p>
+                    </article>
 
-    <article class="matiere-card">
-        <span>05</span>
-        <h3>Culture générale</h3>
-        <p>Enrichis tes connaissances sur le monde.</p>
-    </article>
+                    <article class="matiere-card">
+                        <span>04</span>
+                        <h3>Langues</h3>
+                        <p>Découvre de nouvelles langues et cultures.</p>
+                    </article>
 
-    <article class="matiere-card">
-        <span>06</span>
-        <h3>Informatique</h3>
-        <p>Découvre le numérique et la programmation.</p>
-    </article>
+                    <article class="matiere-card">
+                        <span>05</span>
+                        <h3>Culture générale</h3>
+                        <p>Enrichis tes connaissances sur le monde.</p>
+                    </article>
 
-</section>
+                    <article class="matiere-card">
+                        <span>06</span>
+                        <h3>Informatique</h3>
+                        <p>Découvre le numérique et la programmation.</p>
+                    </article>
 
-        </main>
-    </div>
-`;
-
-document.body.style.backgroundColor = "#0b0b12";
-document.querySelector(".matieres-search input").addEventListener("input", function() {
-    const recherche = this.value.toLowerCase();
-
-    document.querySelectorAll(".matiere-card").forEach(function(carte) {
-        carte.style.display = carte.textContent.toLowerCase().includes(recherche)
-            ? "block"
-            : "none";
-    });
-});
-
-}
-function ouvrirScolaire() {
-    document.body.innerHTML = `<div class="scolaire-screen">
-
-    <header class="scolaire-header">
-        <div class="scolaire-brand">NOESIS.</div>
-        <div>ESPACE SCOLAIRE</div>
-    </header>
-
-    <main class="scolaire-content">
-
-        <p class="scolaire-label">TON UNIVERS SCOLAIRE</p>
-
-        <h1>Développe ton savoir.</h1>
-
-        <p class="scolaire-intro">
-            Choisis ton niveau et découvre toutes les matières à apprendre.
-            <section class="niveaux-grid">
-
-    <article class="niveau-card">
-        <span>01 — COLLÈGE</span>
-        <h2>De la 6e à la 3e.</h2>
-        <p>Construis tes bases et développe tes connaissances.</p>
-    </article>
-
-    <article class="niveau-card">
-        <span>02 — LYCÉE</span>
-        <h2>De la 2de à la Terminale.</h2>
-        <p>Approfondis tes connaissances et prépare tes examens.</p>
-    </article>
-
-    <article class="niveau-card"<article onclick="ouvrirCollege()">
-        <span>03 — SUPÉRIEUR</span>
-        <h2>Explore plus loin.</h2>
-        <p>Découvre les disciplines de l'enseignement supérieur.</p>
-    </article>
-
-</section>
-        </p>
-
-    </main>
-
-</div>
-        DIL0 
+                </section>
+            </main>
+        </div>
     `;
-    
 
+    document.body.style.backgroundColor = "#0b0b12";
+
+    document.querySelector(".matieres-search input")
+        .addEventListener("input", function() {
+
+            const recherche = this.value.toLowerCase();
+
+            document.querySelectorAll(".matiere-card")
+                .forEach(function(carte) {
+
+                    carte.style.display =
+                        carte.textContent.toLowerCase().includes(recherche)
+                        ? "block"
+                        : "none";
+                });
+        });
 }
+
+function ouvrirScolaire() {
+    document.body.innerHTML = `
+        <div class="scolaire-screen">
+
+            <header class="scolaire-header">
+                <div class="scolaire-brand">NOESIS.</div>
+                <div>ESPACE SCOLAIRE</div>
+            </header>
+
+            <main class="scolaire-content">
+
+                <p class="scolaire-label">TON UNIVERS SCOLAIRE</p>
+
+                <h1>Développe ton savoir.</h1>
+
+                <p class="scolaire-intro">
+                    Choisis ton niveau et découvre toutes les matières à apprendre.
+                </p>
+
+                <section class="niveaux-grid">
+
+                    <article class="niveau-card"
+                        onclick="ouvrirCollege()">
+                        <span>01 — COLLÈGE</span>
+                        <h2>De la 6e à la 3e.</h2>
+                        <p>Construis tes bases et développe tes connaissances.</p>
+                    </article>
+
+                    <article class="niveau-card">
+                        <span>02 — LYCÉE</span>
+                        <h2>De la 2de à la Terminale.</h2>
+                        <p>Approfondis tes connaissances et prépare tes examens.</p>
+                    </article>
+
+                    <article class="niveau-card">
+                        <span>03 — SUPÉRIEUR</span>
+                        <h2>Explore plus loin.</h2>
+                        <p>Découvre les disciplines de l'enseignement supérieur.</p>
+                    </article>
+
+                </section>
+            </main>
+        </div>
+    `;
+
+    document.body.style.backgroundColor = "#0b0b12";
+}
+
 function ouvrirCollege() {
     document.body.innerHTML = `
-    <div class="college-screen">
+        <div class="college-screen">
 
-        <header class="college-header">
-            <div class="college-brand">NOESIS.</div>
-            <div>ESPACE COLLÈGE</div>
-        </header>
+            <header class="college-header">
+                <div class="college-brand">NOESIS.</div>
+                <div>ESPACE COLLÈGE</div>
+            </header>
 
-        <main class="college-content">
+            <main class="college-content">
 
-            <p class="college-label">TON PARCOURS SCOLAIRE</p>
+                <p class="college-label">TON PARCOURS SCOLAIRE</p>
 
-            <h1>Le collège.</h1>
+                <h1>Le collège.</h1>
 
-            <p class="college-intro">
-                Choisis ta classe pour accéder à tes matières et à tes ressources.
-            </p>
+                <p class="college-intro">
+                    Choisis ta classe pour accéder à tes matières et à tes ressources.
+                </p>
 
-        </main>
+                <section class="classes-grid">
 
-    </div>
-`;
+                    <article class="classe-card">
+                        <span>01 — PREMIÈRE ANNÉE</span>
+                        <h2>6e</h2>
+                        <p>Découvre les bases et les matières du collège.</p>
+                    </article>
 
-document.body.style.backgroundColor = "#0b0b12";
+                    <article class="classe-card">
+                        <span>02 — DEUXIÈME ANNÉE</span>
+                        <h2>5e</h2>
+                        <p>Consolide tes connaissances et progresse.</p>
+                    </article>
 
+                    <article class="classe-card">
+                        <span>03 — TROISIÈME ANNÉE</span>
+                        <h2>4e</h2>
+                        <p>Approfondis tes apprentissages.</p>
+                    </article>
+
+                    <article class="classe-card"
+                        onclick="ouvrirTroisieme()">
+                        <span>04 — QUATRIÈME ANNÉE</span>
+                        <h2>3e</h2>
+                        <p>Prépare-toi au brevet et à la suite.</p>
+                    </article>
+
+                </section>
+            </main>
+        </div>
+    `;
+
+    document.body.style.backgroundColor = "#0b0b12";
 }
+
 function ouvrirTroisieme() {
     document.body.innerHTML = `
-    <div class="troisieme-screen">
+        <div class="troisieme-screen">
 
-        <header class="troisieme-header">
-            <div class="troisieme-brand">NOESIS.</div>
-            <div>ESPACE TROISIÈME</div>
-        </header>
+            <header class="troisieme-header">
+                <div class="troisieme-brand">NOESIS.</div>
+                <div>ESPACE TROISIÈME</div>
+            </header>
 
-        <main class="troisieme-content">
+            <main class="troisieme-content">
 
-            <p class="troisieme-label">TON ANNÉE SCOLAIRE</p>
+                <p class="troisieme-label">TON ANNÉE SCOLAIRE</p>
 
-            <h1>La troisième.</h1>
+                <h1>La troisième.</h1>
 
-            <p class="troisieme-intro">
-                Toutes les matières pour apprendre, progresser et préparer le brevet.
-            </p>
-            <section class="troisieme-matieres">
+                <p class="troisieme-intro">
+                    Toutes les matières pour apprendre, progresser et préparer le brevet.
+                </p>
 
-    <article class="troisieme-matiere">
-        <span>01 — LANGUE</span>
-        <h2>Français</h2>
-    </article>
+                <section class="troisieme-matieres">
 
-    <article class="troisieme-matiere">
-        <span>02 — SCIENCES</span>
-        <h2>Mathématiques</h2>
-    </article>
+                    <article class="troisieme-matiere">
+                        <span>01 — LANGUE</span>
+                        <h2>Français</h2>
+                    </article>
 
-    <article class="troisieme-matiere">
-        <span>03 — HISTOIRE</span>
-        <h2>Histoire-Géographie</h2>
-    </article>
+                    <article class="troisieme-matiere">
+                        <span>02 — SCIENCES</span>
+                        <h2>Mathématiques</h2>
+                    </article>
 
-    <article class="troisieme-matiere">
-        <span>04 — SCIENCES</span>
-        <h2>Physique-Chimie</h2>
-    </article>
+                    <article class="troisieme-matiere">
+                        <span>03 — HISTOIRE</span>
+                        <h2>Histoire-Géographie</h2>
+                    </article>
 
-    <article class="troisieme-matiere">
-        <span>05 — SCIENCES</span>
-        <h2>SVT</h2>
-    </article>
+                    <article class="troisieme-matiere">
+                        <span>04 — SCIENCES</span>
+                        <h2>Physique-Chimie</h2>
+                    </article>
 
-    <article class="troisieme-matiere">
-        <span>06 — LANGUE</span>
-        <h2>Anglais</h2>
-    </article>
+                    <article class="troisieme-matiere">
+                        <span>05 — SCIENCES</span>
+                        <h2>SVT</h2>
+                    </article>
 
-</section>
+                    <article class="troisieme-matiere">
+                        <span>06 — LANGUE</span>
+                        <h2>Anglais</h2>
+                    </article>
 
-        </main>
+                </section>
+            </main>
+        </div>
+    `;
 
-    </div>
-`;
-
-document.body.style.backgroundColor = "#0b0b12";
-
+    document.body.style.backgroundColor = "#0b0b12";
 }
+
 </script>
 
 </body>
