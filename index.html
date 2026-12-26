@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -19,7 +18,7 @@
             min-height: 100vh;
         }
 
-        header {
+        body > header {
             padding: 28px 8%;
             display: flex;
             justify-content: space-between;
@@ -41,7 +40,7 @@
             font-size: 13px;
         }
 
-        main {
+        body > main {
             max-width: 900px;
             margin: 100px auto;
             padding: 30px;
@@ -89,7 +88,7 @@
             background: #c4b5fd;
         }
 
-        footer {
+        body > footer {
             text-align: center;
             color: #666675;
             padding: 30px;
@@ -692,6 +691,29 @@ h2 {
         transform: translateY(-8px);
     }
 }
+
+.image-apprendre {
+    pointer-events: none;
+    opacity: 0.92;
+}
+
+.ouvrir-apprendre {
+    position: absolute;
+    right: 20px;
+    bottom: 18px;
+    z-index: 3;
+    padding: 10px 15px;
+    border-radius: 30px;
+    background: #c4b5fd;
+    color: #101014;
+    font-family: 'Manrope', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.ouvrir-apprendre:hover {
+    background: #ddd6fe;
+}
 /* PAGE 5 — ESPACE APPRENTISSAGE */
 
 .apprendre-screen {
@@ -883,6 +905,25 @@ h2 {
 .scolaire-content {
     max-width: 1100px;
     margin: 0 auto;
+}
+.scolaire-label {
+    color: #a78bfa;
+    font-size: 11px;
+    letter-spacing: 4px;
+    margin-bottom: 15px;
+}
+
+.scolaire-content h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 42px;
+    font-weight: 400;
+    margin-bottom: 12px;
+}
+
+.scolaire-intro {
+    color: #aaa6b8;
+    font-size: 14px;
+    line-height: 1.8;
 }
 .niveaux-grid {
     display: grid;
@@ -1126,13 +1167,10 @@ h2 {
     background: linear-gradient(135deg, #211b32, #14131e);
     border: 1px solid rgba(196,181,253,0.2);
     transition: 0.4s ease;
-    cursor: pointer;
 }
 
 .troisieme-matiere:hover {
-    transform: translateY(-6px);
-    border-color: #a78bfa;
-    box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+    border-color: rgba(167,139,250,0.45);
 }
 
 .troisieme-matiere span {
@@ -1179,6 +1217,79 @@ h2 {
         transform: translateY(0);
     }
 }
+
+/* FINITIONS ET ACCESSIBILITÉ */
+button:focus-visible,
+input:focus-visible,
+[onclick]:focus-visible {
+    outline: 2px solid #c4b5fd;
+    outline-offset: 4px;
+}
+
+@media (max-width: 800px) {
+    .noesis-topbar,
+    .parcours-header,
+    .activites-header,
+    .apprendre-header,
+    .scolaire-header,
+    .college-header,
+    .troisieme-header {
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    .niveaux-grid,
+    .classes-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 520px) {
+    .noesis-screen,
+    .parcours-screen,
+    .activites-screen,
+    .apprendre-screen,
+    .scolaire-screen,
+    .college-screen,
+    .troisieme-screen {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+    .noesis-kicker {
+        font-size: 9px;
+        letter-spacing: 1.5px;
+    }
+
+    .niveaux-grid,
+    .classes-grid,
+    .troisieme-matieres {
+        grid-template-columns: 1fr;
+    }
+
+    .activites-grid,
+    .matieres-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .activites-content h1,
+    .apprendre-content h1,
+    .college-content h1,
+    .troisieme-content h1,
+    .scolaire-content h1 {
+        font-size: 34px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
 </style>
 
 <body>
@@ -1387,8 +1498,19 @@ function ouvrirActivites() {
                             Explorer les matières →
                         </button>
 
-                        <img src="noesis-apprendre.png"
-                            alt="" class="activite-image image-apprendre">
+                        <svg class="image-apprendre" viewBox="0 0 120 120" role="img" aria-label="Illustration d'un livre ouvert">
+                            <defs>
+                                <linearGradient id="bookGlow" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0" stop-color="#ddd6fe"/>
+                                    <stop offset="1" stop-color="#8b5cf6"/>
+                                </linearGradient>
+                            </defs>
+                            <path d="M60 34 C43 23 25 25 13 32 V84 C29 77 45 79 60 91 Z" fill="#211b32" stroke="url(#bookGlow)" stroke-width="2" stroke-linejoin="round"/>
+                            <path d="M60 34 C77 23 95 25 107 32 V84 C91 77 75 79 60 91 Z" fill="#292044" stroke="url(#bookGlow)" stroke-width="2" stroke-linejoin="round"/>
+                            <path d="M60 35 V91" stroke="#c4b5fd" stroke-width="2"/>
+                            <path d="M25 45 C35 42 43 44 51 49 M25 57 C35 54 43 56 51 61 M69 49 C78 44 87 42 96 45 M69 61 C78 56 87 54 96 57" stroke="#c4b5fd" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+                            <path d="M60 16 V8 M92 22 L98 16 M28 22 L22 16" stroke="#a78bfa" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
 
                         <span>01 — APPRENDRE</span>
                         <h2>Le savoir commence ici.</h2>
