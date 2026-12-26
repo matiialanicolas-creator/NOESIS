@@ -739,8 +739,8 @@ h2 {
     font-size: 14px;
 }
 .matieres-intro {
-    margin-top: 45px;
-    margin-bottom: 25px;
+    margin-top: 25px;
+    margin-bottom: 15px;
 }
 
 .matieres-intro h2 {
@@ -756,7 +756,7 @@ h2 {
 }
 
 .matieres-search {
-    max-width: 600px;
+    max-width: 350px;
     margin-bottom: 30px;
 }
 
@@ -782,14 +782,14 @@ h2 {
 .matieres-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
+    gap: 12px;
     margin-top: 25px;
 }
 
 .matiere-card {
     position: relative;
     padding: 25px;
-    min-height: 165px;
+    min-height: 125px;
     border-radius: 20px;
     background: linear-gradient(135deg, #211b32, #14131e);
     border: 1px solid rgba(196,181,253,0.13);
@@ -855,6 +855,330 @@ h2 {
         transform: translateY(0);
     }
 }
+/* PAGE 6 — ESPACE SCOLAIRE */
+
+.scolaire-screen {
+    min-height: 100vh;
+    padding: 30px 7%;
+    background: #0b0b12;
+    color: #f7f5fb;
+    font-family: 'Manrope', sans-serif;
+}
+
+.scolaire-header {
+    max-width: 1100px;
+    margin: 0 auto 55px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.scolaire-brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 25px;
+    letter-spacing: 5px;
+    color: #c4b5fd;
+}
+
+.scolaire-content {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+.niveaux-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin-top: 45px;
+}
+
+.niveau-card {
+    padding: 30px;
+    min-height: 190px;
+    border-radius: 22px;
+    background: linear-gradient(135deg, #211b32, #14131e);
+    border: 1px solid rgba(196,181,253,0.2);
+    transition: 0.4s ease;
+    cursor: pointer;
+}
+
+.niveau-card:hover {
+    transform: translateY(-7px);
+    border-color: #a78bfa;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+}
+
+.niveau-card span {
+    color: #a78bfa;
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+.niveau-card h2 {
+    margin-top: 30px;
+    font-size: 25px;
+}
+
+.niveau-card p {
+    color: #aaa6b8;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+@media (max-width: 800px) {
+    .niveaux-grid {
+        grid-template-columns: 1fr;
+    }
+}
+.niveau-card {
+    opacity: 0;
+    animation: apparitionNiveau 0.8s ease forwards;
+}
+
+.niveau-card:nth-child(1) {
+    animation-delay: 0.1s;
+}
+
+.niveau-card:nth-child(2) {
+    animation-delay: 0.25s;
+}
+
+.niveau-card:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+@keyframes apparitionNiveau {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+/* PAGE 7 — ESPACE COLLÈGE */
+
+.college-screen {
+    min-height: 100vh;
+    padding: 30px 7%;
+    background: #0b0b12;
+    color: #f7f5fb;
+    font-family: 'Manrope', sans-serif;
+}
+
+.college-header {
+    max-width: 1100px;
+    margin: 0 auto 45px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.college-brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 25px;
+    letter-spacing: 5px;
+    color: #c4b5fd;
+}
+
+.college-content {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+.college-label {
+    color: #a78bfa;
+    font-size: 11px;
+    letter-spacing: 4px;
+    margin-bottom: 15px;
+}
+
+.college-content h1 {
+    font-size: 42px;
+    margin-bottom: 12px;
+}
+
+.college-intro {
+    color: #aaa6b8;
+    font-size: 14px;
+    line-height: 1.8;
+}
+.classes-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-top: 40px;
+}
+
+.classe-card {
+    min-height: 170px;
+    padding: 25px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #292044, #151321);
+    border: 1px solid rgba(196,181,253,0.2);
+    transition: 0.4s ease;
+    cursor: pointer;
+}
+
+.classe-card:hover {
+    transform: translateY(-7px);
+    border-color: #a78bfa;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+}
+
+.classe-card span {
+    color: #a78bfa;
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+.classe-card h2 {
+    margin-top: 28px;
+    font-size: 28px;
+}
+
+.classe-card p {
+    color: #aaa6b8;
+    font-size: 13px;
+}
+
+@media (max-width: 800px) {
+    .classes-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+.classe-card {
+    opacity: 0;
+    animation: apparitionClasse 0.8s ease forwards;
+}
+
+.classe-card:nth-child(1) { animation-delay: 0.1s; }
+.classe-card:nth-child(2) { animation-delay: 0.25s; }
+.classe-card:nth-child(3) { animation-delay: 0.4s; }
+.classe-card:nth-child(4) { animation-delay: 0.55s; }
+
+@keyframes apparitionClasse {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+/* PAGE 8 — ESPACE TROISIÈME */
+
+.troisieme-screen {
+    min-height: 100vh;
+    padding: 30px 7%;
+    background: #0b0b12;
+    color: #f7f5fb;
+    font-family: 'Manrope', sans-serif;
+}
+
+.troisieme-header {
+    max-width: 1100px;
+    margin: 0 auto 45px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.troisieme-brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 25px;
+    letter-spacing: 5px;
+    color: #c4b5fd;
+}
+
+.troisieme-content {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+.troisieme-label {
+    color: #a78bfa;
+    font-size: 11px;
+    letter-spacing: 4px;
+    margin-bottom: 15px;
+}
+
+.troisieme-content h1 {
+    font-size: 42px;
+    margin-bottom: 12px;
+}
+
+.troisieme-intro {
+    color: #aaa6b8;
+    font-size: 14px;
+    line-height: 1.8;
+}
+.troisieme-matieres {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-top: 40px;
+}
+
+.troisieme-matiere {
+    min-height: 135px;
+    padding: 22px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #211b32, #14131e);
+    border: 1px solid rgba(196,181,253,0.2);
+    transition: 0.4s ease;
+    cursor: pointer;
+}
+
+.troisieme-matiere:hover {
+    transform: translateY(-6px);
+    border-color: #a78bfa;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+}
+
+.troisieme-matiere span {
+    color: #a78bfa;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.troisieme-matiere h2 {
+    margin-top: 20px;
+    font-size: 20px;
+}
+
+@media (max-width: 800px) {
+    .troisieme-matieres {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 500px) {
+    .troisieme-matieres {
+        grid-template-columns: 1fr;
+    }
+}
+.troisieme-matiere {
+    opacity: 0;
+    animation: apparitionMatiereTroisieme 0.8s ease forwards;
+}
+
+.troisieme-matiere:nth-child(1) { animation-delay: 0.1s; }
+.troisieme-matiere:nth-child(2) { animation-delay: 0.2s; }
+.troisieme-matiere:nth-child(3) { animation-delay: 0.3s; }
+.troisieme-matiere:nth-child(4) { animation-delay: 0.4s; }
+.troisieme-matiere:nth-child(5) { animation-delay: 0.5s; }
+.troisieme-matiere:nth-child(6) { animation-delay: 0.6s; }
+
+@keyframes apparitionMatiereTroisieme {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
 </style>
 <body>
 
@@ -879,6 +1203,33 @@ h2 {
         <button onclick="commencer()">
             Commencer
         </button>
+        <section class="classes-grid">
+
+    <article class="classe-card">
+        <span>01 — PREMIÈRE ANNÉE</span>
+        <h2>6e</h2>
+        <p>Découvre les bases et les matières du collège.</p>
+    </article>
+
+    <article class="classe-card">
+        <span>02 — DEUXIÈME ANNÉE</span>
+        <h2>5e</h2>
+        <p>Consolide tes connaissances et progresse.</p>
+    </article>
+
+    <article class="classe-card">
+        <span>03 — TROISIÈME ANNÉE</span>
+        <h2>4e</h2>
+        <p>Approfondis tes apprentissages.</p>
+    </article>
+
+    <article class="classe-card" onclick="ouvrirTroisieme()">
+        <span>04 — QUATRIÈME ANNÉE</span>
+        <h2>3e</h2>
+        <p>Prépare-toi au brevet et à la suite.</p>
+    </article>
+
+</section>
     </main>
 
     <footer>
@@ -1204,7 +1555,7 @@ function ouvrirApprendre() {
 
 <section class="matieres-grid">
 
-    <article class="matiere-card">
+    <article class="matiere-card" onclick="ouvrirScolaire()
         <span>01</span>
         <h3>Scolaire</h3>
         <p>Les matières de l'école et du collège au lycée.</p>
@@ -1256,6 +1607,140 @@ document.querySelector(".matieres-search input").addEventListener("input", funct
             : "none";
     });
 });
+
+}
+function ouvrirScolaire() {
+    document.body.innerHTML = `<div class="scolaire-screen">
+
+    <header class="scolaire-header">
+        <div class="scolaire-brand">NOESIS.</div>
+        <div>ESPACE SCOLAIRE</div>
+    </header>
+
+    <main class="scolaire-content">
+
+        <p class="scolaire-label">TON UNIVERS SCOLAIRE</p>
+
+        <h1>Développe ton savoir.</h1>
+
+        <p class="scolaire-intro">
+            Choisis ton niveau et découvre toutes les matières à apprendre.
+            <section class="niveaux-grid">
+
+    <article class="niveau-card">
+        <span>01 — COLLÈGE</span>
+        <h2>De la 6e à la 3e.</h2>
+        <p>Construis tes bases et développe tes connaissances.</p>
+    </article>
+
+    <article class="niveau-card">
+        <span>02 — LYCÉE</span>
+        <h2>De la 2de à la Terminale.</h2>
+        <p>Approfondis tes connaissances et prépare tes examens.</p>
+    </article>
+
+    <article class="niveau-card"<article onclick="ouvrirCollege()">
+        <span>03 — SUPÉRIEUR</span>
+        <h2>Explore plus loin.</h2>
+        <p>Découvre les disciplines de l'enseignement supérieur.</p>
+    </article>
+
+</section>
+        </p>
+
+    </main>
+
+</div>
+        DIL0 
+    `;
+    
+
+}
+function ouvrirCollege() {
+    document.body.innerHTML = `
+    <div class="college-screen">
+
+        <header class="college-header">
+            <div class="college-brand">NOESIS.</div>
+            <div>ESPACE COLLÈGE</div>
+        </header>
+
+        <main class="college-content">
+
+            <p class="college-label">TON PARCOURS SCOLAIRE</p>
+
+            <h1>Le collège.</h1>
+
+            <p class="college-intro">
+                Choisis ta classe pour accéder à tes matières et à tes ressources.
+            </p>
+
+        </main>
+
+    </div>
+`;
+
+document.body.style.backgroundColor = "#0b0b12";
+
+}
+function ouvrirTroisieme() {
+    document.body.innerHTML = `
+    <div class="troisieme-screen">
+
+        <header class="troisieme-header">
+            <div class="troisieme-brand">NOESIS.</div>
+            <div>ESPACE TROISIÈME</div>
+        </header>
+
+        <main class="troisieme-content">
+
+            <p class="troisieme-label">TON ANNÉE SCOLAIRE</p>
+
+            <h1>La troisième.</h1>
+
+            <p class="troisieme-intro">
+                Toutes les matières pour apprendre, progresser et préparer le brevet.
+            </p>
+            <section class="troisieme-matieres">
+
+    <article class="troisieme-matiere">
+        <span>01 — LANGUE</span>
+        <h2>Français</h2>
+    </article>
+
+    <article class="troisieme-matiere">
+        <span>02 — SCIENCES</span>
+        <h2>Mathématiques</h2>
+    </article>
+
+    <article class="troisieme-matiere">
+        <span>03 — HISTOIRE</span>
+        <h2>Histoire-Géographie</h2>
+    </article>
+
+    <article class="troisieme-matiere">
+        <span>04 — SCIENCES</span>
+        <h2>Physique-Chimie</h2>
+    </article>
+
+    <article class="troisieme-matiere">
+        <span>05 — SCIENCES</span>
+        <h2>SVT</h2>
+    </article>
+
+    <article class="troisieme-matiere">
+        <span>06 — LANGUE</span>
+        <h2>Anglais</h2>
+    </article>
+
+</section>
+
+        </main>
+
+    </div>
+`;
+
+document.body.style.backgroundColor = "#0b0b12";
 
 }
 </script>
