@@ -2117,6 +2117,181 @@ input:focus-visible,
     }
 }
 
+/* =================================
+   NOESIS — INTERACTIONS ADVANCED
+================================= */
+
+/* DÉFILEMENT FLUIDE */
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 30px;
+}
+
+/* LUMIÈRE QUI SUIT LE CURSEUR */
+
+.noesis-dashboard-main {
+    position: relative;
+    isolation: isolate;
+}
+
+.noesis-dashboard-main::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(
+        350px circle at var(--cursor-x, 50%) var(--cursor-y, 50%),
+        rgba(167,139,250,0.09),
+        transparent 75%
+    );
+}
+
+/* BOUTONS MAGNÉTIQUES */
+
+.noesis-magnetic-button {
+    will-change: transform;
+    transition:
+        transform 0.2s ease,
+        background 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+/* CARTES AVEC EFFET TILT */
+
+.noesis-tilt-card {
+    transform-style: preserve-3d;
+    will-change: transform;
+    transition:
+        transform 0.25s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.noesis-tilt-card:hover {
+    border-color: rgba(196,181,253,0.4) !important;
+    box-shadow: 0 18px 45px rgba(0,0,0,0.25);
+}
+
+/* APPARITION AU DÉFILEMENT */
+
+.noesis-reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition:
+        opacity 0.75s ease,
+        transform 0.75s cubic-bezier(.2,.7,.2,1);
+}
+
+.noesis-reveal.noesis-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* MENU DÉROULANT */
+
+.noesis-dropdown {
+    position: relative;
+}
+
+.noesis-dropdown summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 12px 18px;
+    border: 1px solid rgba(196,181,253,0.2);
+    border-radius: 30px;
+    color: #e9ddff;
+    background: rgba(167,139,250,0.08);
+    font-size: 11px;
+}
+
+.noesis-dropdown summary::-webkit-details-marker {
+    display: none;
+}
+
+.noesis-dropdown-content {
+    position: absolute;
+    top: calc(100% + 12px);
+    right: 0;
+    z-index: 20;
+    min-width: 190px;
+    padding: 9px;
+    border: 1px solid rgba(196,181,253,0.18);
+    border-radius: 15px;
+    background: #171522;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.35);
+}
+
+.noesis-dropdown-content a {
+    display: block;
+    padding: 12px;
+    border-radius: 9px;
+    color: #c9c1d8;
+    font-size: 11px;
+    text-decoration: none;
+    transition: 0.25s ease;
+}
+
+.noesis-dropdown-content a:hover {
+    color: #fff;
+    background: rgba(167,139,250,0.15);
+}
+
+/* BOUTON RETOUR EN HAUT */
+
+.noesis-back-top {
+    position: fixed;
+    right: 28px;
+    bottom: 28px;
+    z-index: 50;
+    width: 46px;
+    height: 46px;
+    border: 1px solid rgba(196,181,253,0.3);
+    border-radius: 50%;
+    color: #f5f0ff;
+    background: rgba(75,55,110,0.85);
+    backdrop-filter: blur(15px);
+    font-size: 20px;
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(12px);
+    transition: 0.3s ease;
+}
+
+.noesis-back-top.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.noesis-back-top:hover {
+    background: #8b5cf6;
+    transform: translateY(-4px);
+}
+
+/* ACCESSIBILITÉ ET MOBILE */
+
+@media (hover: none), (max-width: 850px) {
+    .noesis-tilt-card {
+        transform: none !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .noesis-reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
+
+
 
 
 
@@ -2815,7 +2990,7 @@ function ouvrirChapitres(matiere) {
     document.body.style.backgroundColor = "#0b0b12";
 }
 
-function ouvrirChapitre(chapitre, matiere) {
+function ouvrirChapitre(chapitre, matiere){
 
     const lecons = {
         "Grammaire": [
@@ -2836,49 +3011,10 @@ function ouvrirChapitre(chapitre, matiere) {
             "Réussir une analyse de texte"
         ]
     };
-
+}
     const liste = lecons[chapitre] || [];
 
-    document.body.innerHTML = `
-        <div class="noesis-screen">
-            <header class="noesis-topbar">
-                <div class="noesis-brand">NOESIS.</div>
-                <div>ESPACE SCOLAIRE — 3ÈME</div>
-            </header>
-
-            <main class="noesis-content">
-                <p class="noesis-label">${matiere} — ${chapitre}</p>
-                <h1>${chapitre}</h1>
-                <p class="noesis-intro">Choisis une leçon pour commencer.</p>
-
-                <button class="parcours-button"
-                    onclick="ouvrirChapitres('${matiere}')">
-                    ← Retour aux chapitres
-                </button>
-
-                <section class="matiere-options">
-                    ${liste.map((lecon, index) => `
-                        <article class="noesis-magnetic-card"
-                            style="padding:25px; cursor:pointer;"
-                            onclick="ouvrirLecon('${lecon}', '${chapitre}', '${matiere}')">
-
-                            <span class="matiere-number">
-                                LEÇON 0${index + 1}
-                            </span>
-                            <h2 style="color:#f5f0ff; font-family:'Cormorant Garamond',serif;">
-                                ${lecon}
-                            </h2>
-                            <span style="color:#c4b5fd;">Découvrir ↗</span>
-                        </article>
-                    `).join("")}
-                </section>
-            </main>
-        </div>
-    `;
-
-    document.body.style.backgroundColor = "#0b0b12";
-}
-
+   
 
 function ouvrirLecon(lecon, chapitre, matiere) {
 
@@ -3030,6 +3166,7 @@ function ouvrirLecon(lecon, chapitre, matiere) {
     `;
 
     document.body.style.backgroundColor = "#0b0b12";
+    activerInteractionsNoesis();
 }
 
 function ouvrirFiches(matiere) {
@@ -3091,6 +3228,179 @@ function ouvrirExercices(matiere) {
         </div>
     `;
 }
+
+/* =================================
+   NOESIS — MAGNETIC INTERACTIONS
+================================= */
+
+function activerInteractionsNoesis() {
+
+    const dashboard = document.querySelector(".noesis-dashboard");
+    const main = document.querySelector(".noesis-dashboard-main");
+
+    if (!dashboard || !main) return;
+
+    /* MENU DÉROULANT */
+
+    const header = document.querySelector(".noesis-dashboard-header");
+
+    if (header && !header.querySelector(".noesis-dropdown")) {
+
+        const menu = document.createElement("details");
+        menu.className = "noesis-dropdown";
+
+        menu.innerHTML = `
+            <summary>Navigation ⌄</summary>
+            <div class="noesis-dropdown-content">
+                <a href="#introduction">Introduction</a>
+                <a href="#notions">Notions essentielles</a>
+                <a href="#exemples">Exemples</a>
+                <a href="#revision">À retenir</a>
+            </div>
+        `;
+
+        header.prepend(menu);
+
+        menu.querySelectorAll("a").forEach(lien => {
+            lien.addEventListener("click", () => {
+                menu.open = false;
+            });
+        });
+    }
+
+    /* SPOTLIGHT DU CURSEUR */
+
+    main.addEventListener("mousemove", evenement => {
+        main.style.setProperty("--cursor-x", evenement.clientX + "px");
+        main.style.setProperty("--cursor-y", evenement.clientY + "px");
+    });
+
+    /* MAGNETIC BUTTON */
+
+    if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+
+        dashboard.querySelectorAll(".noesis-magnetic-button").forEach(bouton => {
+
+            bouton.addEventListener("mousemove", evenement => {
+
+                const rect = bouton.getBoundingClientRect();
+
+                const x = evenement.clientX - rect.left - rect.width / 2;
+                const y = evenement.clientY - rect.top - rect.height / 2;
+
+                bouton.style.transform =
+                    `translate(${x * 0.12}px, ${y * 0.12}px)`;
+            });
+
+            bouton.addEventListener("mouseleave", () => {
+                bouton.style.transform = "";
+            });
+        });
+
+    }
+
+    /* TILT CARD */
+
+    dashboard.querySelectorAll(".noesis-lesson-panel").forEach(carte => {
+
+        carte.classList.add("noesis-tilt-card");
+
+        if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+            return;
+        }
+
+        carte.addEventListener("mousemove", evenement => {
+
+            const rect = carte.getBoundingClientRect();
+
+            const x = evenement.clientX - rect.left;
+            const y = evenement.clientY - rect.top;
+
+            const rotationY = ((x / rect.width) - 0.5) * 4;
+            const rotationX = ((y / rect.height) - 0.5) * -4;
+
+            carte.style.transform =
+                `perspective(900px) rotateX(${rotationX}deg) rotateY(${rotationY}deg)`;
+        });
+
+        carte.addEventListener("mouseleave", () => {
+            carte.style.transform = "";
+        });
+
+    });
+
+    /* SCROLL REVEAL */
+
+    const elements = dashboard.querySelectorAll(
+        ".noesis-lesson-panel, .noesis-dashboard-progress, .noesis-lesson-nav"
+    );
+
+    const mouvementReduit = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    if (mouvementReduit || !("IntersectionObserver" in window)) {
+        elements.forEach(element => {
+            element.classList.add("noesis-visible");
+        });
+    } else {
+
+        const observer = new IntersectionObserver(entrees => {
+
+            entrees.forEach(entree => {
+
+                if (entree.isIntersecting) {
+                    entree.target.classList.add("noesis-visible");
+                    observer.unobserve(entree.target);
+                }
+
+            });
+
+        }, {
+            threshold: 0.12
+        });
+
+        elements.forEach(element => {
+            element.classList.add("noesis-reveal");
+            observer.observe(element);
+        });
+
+    }
+
+    /* BOUTON RETOUR EN HAUT */
+
+    let retour = document.querySelector(".noesis-back-top");
+
+    if (!retour) {
+
+        retour = document.createElement("button");
+        retour.className = "noesis-back-top";
+        retour.type = "button";
+        retour.textContent = "↑";
+        retour.setAttribute("aria-label", "Retour en haut");
+
+        document.body.appendChild(retour);
+
+        retour.addEventListener("click", () => {
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+        });
+
+    }
+
+    function actualiserRetour() {
+        retour.classList.toggle("visible", window.scrollY > 350);
+    }
+
+    window.addEventListener("scroll", actualiserRetour, {
+        passive: true
+    });
+
+    actualiserRetour();
+}
+
 
 
 
