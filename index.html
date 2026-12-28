@@ -2990,7 +2990,7 @@ function ouvrirChapitres(matiere) {
     document.body.style.backgroundColor = "#0b0b12";
 }
 
-function ouvrirChapitre(chapitre, matiere){
+function ouvrirChapitre(chapitre, matiere) {
 
     const lecons = {
         "Grammaire": [
@@ -3011,10 +3011,51 @@ function ouvrirChapitre(chapitre, matiere){
             "Réussir une analyse de texte"
         ]
     };
-}
+
     const liste = lecons[chapitre] || [];
 
-   
+    document.body.innerHTML = `
+        <div class="noesis-screen">
+
+            <header class="noesis-topbar">
+                <div class="noesis-brand">NOESIS.</div>
+                <div>ESPACE SCOLAIRE — 3ÈME</div>
+            </header>
+
+            <main class="noesis-content">
+                <p class="noesis-label">${matiere} — ${chapitre}</p>
+                <h1>${chapitre}</h1>
+                <p class="noesis-intro">Choisis une leçon pour commencer.</p>
+
+                <button class="parcours-button"
+                    onclick="ouvrirChapitres('${matiere}')">
+                    ← Retour aux chapitres
+                </button>
+
+                <section class="matiere-options">
+                    ${liste.map((lecon, index) => `
+                        <article class="noesis-magnetic-card"
+                            style="padding:25px; cursor:pointer;"
+                            onclick="ouvrirLecon('${lecon}', '${chapitre}', '${matiere}')">
+
+                            <span class="matiere-number">
+                                LEÇON 0${index + 1}
+                            </span>
+
+                            <h2 style="color:#f5f0ff; font-family:'Cormorant Garamond',serif;">
+                                ${lecon}
+                            </h2>
+
+                            <span style="color:#c4b5fd;">Découvrir ↗</span>
+                        </article>
+                    `).join("")}
+                </section>
+            </main>
+        </div>
+    `;
+
+    document.body.style.backgroundColor = "#0b0b12";
+}
 
 function ouvrirLecon(lecon, chapitre, matiere) {
 
